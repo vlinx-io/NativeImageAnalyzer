@@ -1,0 +1,205 @@
+33895824	5	lea	rbx, [rsp - 0x48]
+33895829	4	cmp	rbx, qword ptr [r15 + 8]
+33895833	6	jbe	0x6af0f0
+33895839	3	mov	rsp, rbx
+33895842	5	mov	qword ptr [rsp + 0x40], rdi
+33895847	5	mov	qword ptr [rsp + 0x38], rsi
+33895852	5	mov	qword ptr [rsp + 0x30], rdx
+33895857	11	cmp	dword ptr [r14 + 0x1109d08], 0x25f534
+33895868	6	jne	0x20538fe
+33895874	7	mov	eax, dword ptr [r14 + 0xef7668]
+33895881	7	nop	dword ptr [rax]
+33895888	2	test	eax, eax
+33895890	6	je	0x205392a
+33895896	7	lea	rax, [r14 + 0x854718]
+33895903	5	mov	qword ptr [rsp + 0x28], rax
+33895908	5	call	0x1547070
+33895913	1	nop	
+33895914	7	lea	rax, [r14 + 0xff0e00]
+33895921	7	lea	rcx, [r14 + 0xfe1a48]
+33895928	3	mov	rdi, rax
+33895931	5	mov	qword ptr [rsp + 0x20], rax
+33895936	5	mov	qword ptr [rsp + 0x18], rcx
+33895941	5	call	0x185cf10
+33895946	1	nop	
+33895947	5	nop	dword ptr [rax + rax]
+33895952	2	test	eax, eax
+33895954	6	jne	0x20536f6
+33895960	5	mov	rdi, qword ptr [rsp + 0x18]
+33895965	5	mov	rsi, qword ptr [rsp + 0x28]
+33895970	3	mov	rdx, r14
+33895973	5	mov	rcx, qword ptr [rsp + 0x20]
+33895978	5	call	0x1546b20
+33895983	1	nop	
+33895984	5	mov	rdx, qword ptr [rsp + 0x30]
+33895989	5	mov	rsi, qword ptr [rsp + 0x38]
+33895994	5	mov	rdi, qword ptr [rsp + 0x40]
+33895999	7	lea	rcx, [r14 + 0xbd8260]
+33896006	4	mov	rbx, qword ptr [r15 + 0x28]
+33896010	4	lea	rbp, [rbx + 0x30]
+33896014	3	mov	r8, rax
+33896017	3	sub	r8, r14
+33896020	4	shr	r8, 3
+33896024	3	mov	r9, rdx
+33896027	3	sub	r9, r14
+33896030	4	shr	r9, 3
+33896034	3	mov	r10, rsi
+33896037	3	sub	r10, r14
+33896040	4	shr	r10, 3
+33896044	3	mov	r11, rdi
+33896047	3	sub	r11, r14
+33896050	4	shr	r11, 3
+33896054	7	lea	r12, [r14 + 0xc13d90]
+33896061	4	cmp	rbp, qword ptr [r15 + 0x20]
+33896065	6	ja	0x205371c
+33896071	4	mov	qword ptr [r15 + 0x28], rbp
+33896075	7	prefetchnta	byte ptr [rbx + 0xf0]
+33896082	3	test	rbx, rbx
+33896085	6	je	0x205371c
+33896091	3	mov	rax, rbx
+33896094	4	lea	rdi, [rbx + 0x20]
+33896098	3	sub	r12, r14
+33896101	4	shl	r12, 2
+33896105	3	mov	dword ptr [rbx], r12d
+33896108	3	sub	rdi, r14
+33896111	4	shr	rdi, 3
+33896115	3	mov	dword ptr [rbx + 4], edi
+33896118	4	mov	dword ptr [rbx + 8], r11d
+33896122	4	mov	dword ptr [rbx + 0xc], r10d
+33896126	4	mov	dword ptr [rbx + 0x10], r9d
+33896130	8	mov	qword ptr [rbx + 0x14], 0
+33896138	3	sub	rcx, r14
+33896141	4	shl	rcx, 2
+33896145	3	mov	dword ptr [rbx + 0x20], ecx
+33896148	7	mov	dword ptr [rbx + 0x24], 0x10a8e3
+33896155	4	mov	dword ptr [rbx + 0x28], r8d
+33896159	7	mov	dword ptr [rbx + 0x2c], 0
+33896166	4	add	rsp, 0x48
+33896170	5	sub	dword ptr [r15 + 0x10], 1
+33896175	6	jle	0x7bb6a0
+33896181	1	ret	
+33896182	5	mov	rax, qword ptr [rsp + 0x28]
+33896187	5	mov	rcx, qword ptr [rsp + 0x18]
+33896192	5	mov	rbx, qword ptr [rsp + 0x20]
+33896197	3	mov	rdi, rcx
+33896200	3	mov	rsi, rax
+33896203	3	mov	rdx, r14
+33896206	3	mov	rcx, rbx
+33896209	5	call	0x1546c60
+33896214	1	nop	
+33896215	5	jmp	0x2053630
+33896220	5	mov	qword ptr [rsp + 0x20], rax
+33896225	4	mov	rbx, qword ptr [r15 + 0x28]
+33896229	4	lea	rbp, [rbx + 0x20]
+33896233	3	sub	r12, r14
+33896236	4	shl	r12, 2
+33896240	4	cmp	rbp, qword ptr [r15 + 0x20]
+33896244	6	ja	0x2053882
+33896250	4	mov	qword ptr [r15 + 0x28], rbp
+33896254	7	prefetchnta	byte ptr [rbx + 0xe0]
+33896261	3	mov	dword ptr [rbx], r12d
+33896264	4	mov	dword ptr [rbx + 8], r11d
+33896268	2	mov	ebp, dword ptr [rbx]
+33896270	2	nop	
+33896272	7	test	rbp, 2
+33896279	6	jne	0x20537e9
+33896285	4	mov	dword ptr [rbx + 0xc], r10d
+33896289	4	mov	dword ptr [rbx + 0x10], r9d
+33896293	7	mov	dword ptr [rbx + 4], 0
+33896300	8	mov	qword ptr [rbx + 0x14], 0
+33896308	4	mov	rbp, qword ptr [r15 + 0x28]
+33896312	4	lea	r9, [rbp + 0x10]
+33896316	3	sub	rcx, r14
+33896319	4	shl	rcx, 2
+33896323	4	cmp	r9, qword ptr [r15 + 0x20]
+33896327	6	ja	0x20538d9
+33896333	4	mov	qword ptr [r15 + 0x28], r9
+33896337	7	prefetchnta	byte ptr [rbp + 0xd0]
+33896344	3	mov	dword ptr [rbp], ecx
+33896347	7	mov	dword ptr [rbp + 4], 0x10a8e3
+33896354	3	mov	edi, dword ptr [rbp]
+33896357	11	nop	word ptr [rax + rax]
+33896368	7	test	rdi, 2
+33896375	6	jne	0x205381b
+33896381	4	mov	dword ptr [rbp + 8], r8d
+33896385	7	mov	dword ptr [rbp + 0xc], 0
+33896392	3	sub	rbp, r14
+33896395	4	shr	rbp, 3
+33896399	3	mov	dword ptr [rbx + 4], ebp
+33896402	2	mov	edi, dword ptr [rbx]
+33896404	7	test	rdi, 2
+33896411	6	jne	0x2053847
+33896417	3	mov	rax, rbx
+33896420	5	jmp	0x20536e6
+33896425	3	mov	rbp, rbx
+33896428	3	mov	r11, rbp
+33896431	7	and	r11, 0xfffffffffff80000
+33896438	7	lea	r12, [r11 + 0x830]
+33896445	3	sub	rbp, r12
+33896448	4	shr	rbp, 9
+33896452	6	cmp	byte ptr [r11 + rbp + 0x30], 0
+33896458	6	je	0x205375d
+33896464	6	mov	byte ptr [r11 + rbp + 0x30], 0
+33896470	5	jmp	0x205375d
+33896475	3	mov	rdi, rbp
+33896478	3	mov	rax, rdi
+33896481	7	and	rax, 0xfffffffffff80000
+33896488	7	lea	rcx, [rax + 0x830]
+33896495	3	sub	rdi, rcx
+33896498	4	shr	rdi, 9
+33896502	5	cmp	byte ptr [rax + rdi + 0x30], 0
+33896507	2	je	0x20537bd
+33896509	5	mov	byte ptr [rax + rdi + 0x30], 0
+33896514	5	jmp	0x20537bd
+33896519	3	mov	rdi, rbx
+33896522	3	mov	rax, rdi
+33896525	7	and	rax, 0xfffffffffff80000
+33896532	7	lea	rcx, [rax + 0x830]
+33896539	3	sub	rdi, rcx
+33896542	4	shr	rdi, 9
+33896546	5	cmp	byte ptr [rax + rdi + 0x30], 0
+33896551	6	je	0x205387a
+33896557	5	mov	byte ptr [rax + rdi + 0x30], 0
+33896562	3	mov	rax, rbx
+33896565	5	jmp	0x20536e6
+33896570	3	mov	rax, rbx
+33896573	5	jmp	0x20536e6
+33896578	5	mov	qword ptr [rsp + 0x18], rcx
+33896583	5	mov	dword ptr [rsp + 0x14], r11d
+33896588	5	mov	dword ptr [rsp + 0x10], r10d
+33896593	5	mov	dword ptr [rsp + 0xc], r9d
+33896598	5	mov	dword ptr [rsp + 8], r8d
+33896603	3	mov	rdi, r12
+33896606	5	call	0x699a40
+33896611	1	nop	
+33896612	3	mov	rbx, rax
+33896615	5	mov	rcx, qword ptr [rsp + 0x18]
+33896620	5	mov	r11d, dword ptr [rsp + 0x14]
+33896625	5	mov	r10d, dword ptr [rsp + 0x10]
+33896630	5	mov	r9d, dword ptr [rsp + 0xc]
+33896635	5	mov	r8d, dword ptr [rsp + 8]
+33896640	5	mov	rax, qword ptr [rsp + 0x20]
+33896645	5	mov	rdx, qword ptr [rsp + 0x30]
+33896650	5	mov	rsi, qword ptr [rsp + 0x38]
+33896655	5	mov	rdi, qword ptr [rsp + 0x40]
+33896660	5	jmp	0x2053748
+33896665	5	mov	qword ptr [rsp + 0x18], rbx
+33896670	5	mov	dword ptr [rsp + 8], r8d
+33896675	3	mov	rdi, rcx
+33896678	5	call	0x699a40
+33896683	1	nop	
+33896684	3	mov	rbp, rax
+33896687	5	mov	rbx, qword ptr [rsp + 0x18]
+33896692	5	mov	r8d, dword ptr [rsp + 8]
+33896697	5	jmp	0x205379b
+33896702	7	lea	rdi, [r14 + 0x1109d00]
+33896709	7	lea	rsi, [r14 + 0x795890]
+33896716	4	nop	dword ptr [rax]
+33896720	5	call	0x667760
+33896725	1	nop	
+33896726	5	mov	rdx, qword ptr [rsp + 0x30]
+33896731	5	mov	rsi, qword ptr [rsp + 0x38]
+33896736	5	mov	rdi, qword ptr [rsp + 0x40]
+33896741	5	jmp	0x20535c2
+33896746	5	call	0x79dde0
+33896751	1	nop	

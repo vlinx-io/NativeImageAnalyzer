@@ -1,0 +1,67 @@
+plugins {
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+    id 'org.jetbrains.kotlin.jvm' version '1.9.21'
+    id 'application'
+}
+
+group = 'io.vlinx'
+version = '0.0.3-preview'
+mainClassName = 'io.vlinx.image.analyzer.MainKt'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.google.guava:guava:33.1.0-jre'
+    implementation 'org.antlr:antlr4-runtime:4.13.1'
+    implementation 'org.apache.commons:commons-text:1.10.0'
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    implementation 'commons-codec:commons-codec:1.15'
+    implementation 'com.squareup.okhttp3:okhttp:4.10.0'
+    implementation 'com.github.katjahahn:portex_2.12:3.0.3'
+    implementation 'com.googlecode.aviator:aviator:5.4.1'
+    implementation 'org.hibernate:hibernate-core:5.6.3.Final'
+    implementation 'org.postgresql:postgresql:42.3.1'
+    implementation 'info.picocli:picocli:4.7.5'
+
+    implementation 'io.vlinx:basic-utils:1.0.4'
+    implementation 'io.vlinx:config-utils:1.0.2'
+    implementation 'io.vlinx:vlinx-communicate:1.0.2'
+    implementation 'io.vlinx:process-utils:1.0.1'
+
+    implementation fileTree(dir: 'lib', include: '*.jar')
+    testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5'
+}
+
+application {
+    // JNA automatically loads native Capstone libraries from classpath subdirectories:
+    // darwin-aarch64/, darwin-x86-64/, linux-x86-64/, and win32-x86-64/.
+}
+
+test {
+    useJUnitPlatform()
+    jvmArgs '-Xmx10G', '-Xss200m'
+}
+
+tasks.register('internalTests', Test) {
+    group = 'verification'
+    description = 'Run the unit test suite'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    jvmArgs '-Xmx10G', '-Xss200m'
+}
+
+compileKotlin {
+    kotlinOptions.jvmTarget = 21
+}
+
+compileTestKotlin {
+    kotlinOptions.jvmTarget = 21
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
