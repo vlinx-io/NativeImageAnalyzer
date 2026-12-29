@@ -1,5 +1,21 @@
 # NativeImage Reverse Engineering
 
+> **Update — Open-Source v0.0.3 Now Available on GitHub!**
+>
+> This article originally documented the early 2023 GraalVM 17 proof-of-concept. **NativeImageAnalyzer** has since been rewritten with a full SSA decompilation pipeline and open-sourced at:
+>
+> **https://github.com/vlinx-io/NativeImageAnalyzer**
+>
+> Key upgrades in the new open-source release:
+> - **Cross-platform support**: Linux `x86_64` (ELF), Windows `x86_64` (PE32+), and macOS `arm64` (Mach-O)
+> - **Modern GraalVM**: Oracle GraalVM 21 & 25 (`ImageCodeInfo`, `DynamicHubCompanion`, compressed references)
+> - **Clean SSA Java recovery**: Accurate method signatures, field layouts, control flow, lambdas, records, and inlined JDK/library operations (replacing the raw register/stack pseudo-code shown below)
+> - **Spring Boot 3.x project reconstruction**: `--spring-boot --auto-classpath --emit-project` automatically bytecode-verifies dependencies and exports a ready-to-compile, runnable Maven project (`mvn -o compile` + `./run-aot.sh` / `run-aot.bat`)
+>
+> See the [README](https://github.com/vlinx-io/NativeImageAnalyzer#readme) and [User Guide](https://github.com/vlinx-io/NativeImageAnalyzer/blob/main/docs/USER_GUIDE.md) to get started. The original 2023 walkthrough is preserved below for historical context.
+
+---
+
 Restoring and protecting Java code is an old and often-discussed issue. Due to the byte-code format used to store Java class files, which contains a lot of meta-information, it can be easily restored to its original code. In order to protect Java code, the industry has adopted many methods, such as obfuscation, bytecode encryption, JNI protection, and so on. However, regardless of the method used, there are still ways and means to crack it.
 
 Binary compilation has always been considered as a relatively effective  method of code protection. Java's binary compilation is supported as AOT (Ahead of Time) technology, which means pre-compilation.
@@ -103,7 +119,7 @@ However, regardless of the form, some basic elements of JVM execution, such as c
 
 ### Using NativeImageAnalyzer for analysis
 
-Visit https://github.com/vlinx-io/NativeImageAnalyzer/releases/tag/0.0.1 to download NativeImageAnalyzer.
+Visit the open-source repository at https://github.com/vlinx-io/NativeImageAnalyzer (see the [README](https://github.com/vlinx-io/NativeImageAnalyzer#readme) and [User Guide](https://github.com/vlinx-io/NativeImageAnalyzer/blob/main/docs/USER_GUIDE.md)) to build and run the latest version of NativeImageAnalyzer.
 
 Execute the following command for reverse analysis, currently only analyzing the Main function of the main class:
 
@@ -126,7 +142,7 @@ public static void main(String[] args){
 }
 ```
 
-Now let's take a look at the definition of System.out in `java/lang/System.java`:
+Now let's take a look at the definition of System.out in java/lang/System.java:
 
 ```java
 public static final PrintStream out = null;
@@ -421,6 +437,20 @@ Currently, this tool is able to reconstruct program control flow and perform som
 2. More accurate object information and field reconstruction
 3. More accurate expression and object type inference
 4. Statement integration and simplification
+
+> **Status Update**: All four items above have now been implemented in the open-source SSA `CorePipeline` at **https://github.com/vlinx-io/NativeImageAnalyzer**, along with cross-platform Linux `x86_64` / Windows `x86_64` / macOS `arm64` support and one-command Spring Boot 3.x Maven project export:
+>
+> ```bash
+> git clone https://github.com/vlinx-io/NativeImageAnalyzer.git
+> cd NativeImageAnalyzer
+> ./gradlew :shadowJar --no-daemon
+>
+> # Restore a Spring Boot native image into a runnable Maven project
+> java -jar build/libs/native-image-analyzer-0.0.3-preview-all.jar \
+>   /path/to/native-binary \
+>   --spring-boot --auto-classpath --no-lookup \
+>   -o /path/to/raw-out --emit-project=/path/to/restored-project
+> ```
 
 ## Thoughts on Binary Protection
 
