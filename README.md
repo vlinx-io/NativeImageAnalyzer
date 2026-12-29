@@ -1,5 +1,15 @@
 # NativeImageAnalyzer
 
+<p>
+  <a href="https://github.com/vlinx-io/VelaTerm">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vlinx-io/VelaTerm/main/docs/assets/badges/built-with-velaterm-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/vlinx-io/VelaTerm/main/docs/assets/badges/built-with-velaterm-light.svg">
+      <img alt="Built with VelaTerm" src="https://raw.githubusercontent.com/vlinx-io/VelaTerm/main/docs/assets/badges/built-with-velaterm-dark.svg" width="196" height="44">
+    </picture>
+  </a>
+</p>
+
 **NativeImageAnalyzer** is a decompiler and project reconstruction tool for **GraalVM Native Image** binaries. It analyzes ahead-of-time compiled SubstrateVM executables and restores structured, compilable Java source code—and, for Spring Boot applications, ready-to-build Maven projects that run directly on a standard JVM in Spring AOT mode.
 
 The analyzer is designed around two core principles:
